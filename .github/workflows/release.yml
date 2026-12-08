@@ -1,8 +1,10 @@
-# Al subir un tag vX.Y.Z: compila el .exe en Windows, arma el instalador y lo publica como Release.
+# Publicar = subir version.py con un número nuevo a main.
+# Compila el .exe en Windows, arma el instalador y lo publica como Release vX.Y.Z (si esa versión aún no existe).
 name: Publicar versión
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['version.py']
   workflow_dispatch:
 
 permissions:
@@ -11,33 +13,44 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - name: Versión
         id: v
         shell: pwsh
         run: |
           $ver = (Select-String -Path version.py -Pattern 'VERSION = "(.+)"').Matches[0].Groups[1].Value
           "ver=$ver" >> $env:GITHUB_OUTPUT
-          if ("${{ github.ref_type }}" -eq "tag" -and "${{ github.ref_name }}" -ne "v$ver") {
-            Write-Error "El tag ${{ github.ref_name }} no coincide con version.py ($ver)"; exit 1 }
+          gh release view "v$ver" -R ${{ github.repository }} *> $null
+          if ($LASTEXITCODE -eq 0) { "existe=1" >> $env:GITHUB_OUTPUT; Write-Host "v$ver ya publicada" } else { "existe=0" >> $env:GITHUB_OUTPUT }
+          exit 0
+      - uses: actions/setup-python@v5
+        if: steps.v.outputs.existe == '0'
+        with:
+          python-version: '3.12'
       - name: Librerías
+        if: steps.v.outputs.existe == '0'
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt pyinstaller
       - name: Compilar .exe
+        if: steps.v.outputs.existe == '0'
         run: pyinstaller booth.spec --noconfirm
       - name: Instalador
+        if: steps.v.outputs.existe == '0'
         shell: pwsh
         run: |
-          choco install innosetup -y --no-progress | Out-Null
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress | Out-Null }
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=${{ steps.v.outputs.ver }}" installer.iss
+          if ($LASTEXITCODE -ne 0) { exit 1 }
       - name: Publicar Release
-        if: github.ref_type == 'tag'
+        if: steps.v.outputs.existe == '0'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ steps.v.outputs.ver }}
+          name: Booth Eventos ${{ steps.v.outputs.ver }}
+          target_commitish: ${{ github.sha }}
           files: Output/BoothEventos-Setup-${{ steps.v.outputs.ver }}.exe
           generate_release_notes: true

@@ -15,7 +15,7 @@ Al abrir, la app revisa en segundo plano y avisa en la portada si hay versión n
 
 ## Publicar una versión nueva (desarrollo en Z:\claude\booth-eventos)
 1. Cambia `VERSION` en `version.py` (ej. `1.2.0`).
-2. Sube los cambios a GitHub y crea el tag `v1.2.0`.
+2. Sube los cambios a GitHub (rama main).
 3. GitHub Actions compila el .exe en Windows, arma el instalador y lo publica en Releases (~5 min).
 4. Las Surface lo ven en "Buscar actualización".
 
