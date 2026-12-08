@@ -3,8 +3,8 @@
 a = Analysis(
     ['booth_eventos.py'],
     pathex=[],
-    datas=[('plantillas', 'plantillas')],
-    hiddenimports=['win32print', 'win32ui', 'win32con', 'qrcode', 'PIL.ImageWin'],
+    datas=[('plantillas', 'plantillas'), ('fuentes', 'fuentes')],
+    hiddenimports=['win32print', 'win32ui', 'win32con', 'qrcode', 'PIL.ImageWin', 'preparar', 'diseno', 'eventos', 'ui_comun', 'PySide6.QtNetwork'],
     excludes=['tkinter', 'PySide6.QtWebEngineCore', 'PySide6.Qt3DCore', 'PySide6.QtQuick', 'PySide6.QtQml'],
     noarchive=False,
 )

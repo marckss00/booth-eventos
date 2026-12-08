@@ -19,6 +19,19 @@ Al abrir, la app revisa en segundo plano y avisa en la portada si hay versión n
 3. GitHub Actions compila el .exe en Windows, arma el instalador y lo publica en Releases (~5 min).
 4. Las Surface lo ven en "Buscar actualización".
 
+## Preparar un evento (en cualquier PC)
+1. Abre **Booth Eventos - Preparar evento** (acceso directo del escritorio).
+2. **+ Nuevo evento** → nombre, fecha, frase (opcional), idioma.
+3. Diseño:
+   - **Crear diseño aquí**: estilo (Elegante, Brillos, Floral, Minimalista, Graduación), colores, letra. "Otra variación" cambia los adornos. Los cuadros ya vienen puestos.
+   - **Usar mi diseño (JPG de Canva)**: Elegir JPG → Acomodar cuadros.
+4. **Guardar evento** → queda `Documentos\Booth Eventos\<Nombre>.booth`.
+5. Llévalo a la Surface como quieras:
+   - **WhatsApp / correo**: "Mostrar archivo (para WhatsApp)" y arrástralo al chat. En la Surface descárgalo: la app lo detecta sola en **Descargas** y pregunta "Usar ahora" (pide PIN).
+   - **microSD**: "Guardar en microSD…"; al meterla en la Surface la app lo detecta.
+   - **Doble clic** en el archivo `.booth` también lo abre.
+Los eventos cargados quedan en Configuración → Eventos para volver a usarlos.
+
 ## Preparar el equipo (una vez por Surface)
 - **digiCamControl**: instálalo, conecta la M50 al hub y en *File → Settings → Webserver* activa **Use web server** (puerto 5513).
 - **M50**: calidad **JPEG**.

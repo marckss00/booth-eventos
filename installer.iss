@@ -22,6 +22,7 @@ SolidCompression=yes
 CloseApplications=yes
 RestartApplications=no
 WizardStyle=modern
+ChangesAssociations=yes
 
 [Languages]
 Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
@@ -34,7 +35,16 @@ Source: "dist\BoothEventos\*"; DestDir: "{app}"; Flags: ignoreversion recursesub
 
 [Icons]
 Name: "{group}\Booth Eventos"; Filename: "{app}\BoothEventos.exe"
+Name: "{group}\Booth Eventos - Preparar evento"; Filename: "{app}\BoothEventos.exe"; Parameters: "--preparar"
 Name: "{autodesktop}\Booth Eventos"; Filename: "{app}\BoothEventos.exe"; Tasks: desktopicon
+Name: "{autodesktop}\Booth Eventos - Preparar evento"; Filename: "{app}\BoothEventos.exe"; Parameters: "--preparar"; Tasks: desktopicon
+
+[Registry]
+; doble clic en un archivo .booth abre Booth Eventos y carga el evento
+Root: HKCU; Subkey: "Software\Classes\.booth"; ValueType: string; ValueName: ""; ValueData: "BoothEventos.evento"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\BoothEventos.evento"; ValueType: string; ValueName: ""; ValueData: "Evento de Booth Eventos"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\BoothEventos.evento\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\BoothEventos.exe,0"
+Root: HKCU; Subkey: "Software\Classes\BoothEventos.evento\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\BoothEventos.exe"" ""%1"""
 
 [Run]
 ; instalación normal: opción de abrir al terminar
